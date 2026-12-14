@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WORST WORST EVER PAGE! (Yes, it's worse than before!)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts for comic/chaotic typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Comic+Neue:ital,wght@0,700;1,700&family=Creepster&family=Permanent+Marker&display=swap" rel="stylesheet">
+    <style>
+        /* Custom Fonts */
+        .font-bangers { font-family: 'Bangers', cursive; letter-spacing: 2px; }
+        .font-comic { font-family: 'Comic Neue', cursive; }
+        .font-creep { font-family: 'Creepster', cursive; letter-spacing: 2px; }
+        .font-marker { font-family: 'Permanent Marker', cursive; }
+
+        /* Chaotic Background & Textures */
+        body {
+            background-color: #6b5b3e;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139, 115, 75, 0.4) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(74, 87, 45, 0.5) 0%, transparent 45%),
+                repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 10px, transparent 10px, transparent 20px);
+            overflow-x: hidden;
+            transition: filter 0.4s ease;
+        }
+
+        /* Smell-O-Vision Mode */
+        body.smell-o-vision {
+            filter: hue-rotate(48deg) saturate(180%) contrast(115%);
+        }
+
+        /* Dripping Slime Effect */
+        .slime-drip {
+            position: relative;
+        }
+        .slime-drip::after {
+            content: '';
+            position: absolute;
+            bottom: -14px;
+            left: 15%;
+            width: 12px;
+            height: 18px;
+            background: #84cc16;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 45px 4px 0 #84cc16, 110px -2px 0 #84cc16, 180px 6px 0 #84cc16, 250px 0px 0 #84cc16;
+            animation: dripPulse 3s infinite ease-in-out;
+        }
+
+        @keyframes dripPulse {
+            0%, 100% { transform: scaleY(1); }
+            50% { transform: scaleY(1.35); }
+        }
+
+        /* Stink Fumes Animation */
+        @keyframes stinkWave {
+            0% { transform: translateY(0) scaleX(1) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-18px) scaleX(1.15) rotate(6deg); opacity: 0.95; }
+            100% { transform: translateY(-38px) scaleX(0.9) rotate(-6deg); opacity: 0; }
+        }
+        .stink-fume {
+            animation: stinkWave 2.6s infinite ease-out;
+        }
+        .stink-fume-delay-1 { animation-delay: 0.8s; }
+        .stink-fume-delay-2 { animation-delay: 1.6s; }
+
+        /* Bus Rumble & Exhaust */
+        @keyframes busRumble {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(-2px, 2px) rotate(-0.5deg); }
+            50% { transform: translate(2px, -2px) rotate(0.5deg); }
+            75% { transform: translate(-1px, -1px) rotate(-0.3deg); }
+        }
+        .bus-rumble {
+            animation: busRumble 0.25s infinite linear;
+        }
+
+        @keyframes smokePuff {
+            0% { transform: translate(0, 0) scale(0.5); opacity: 0.9; }
+            100% { transform: translate(160px, -45px) scale(2.4); opacity: 0; }
+        }
+        .smoke-puff {
+            animation: smokePuff 2.2s infinite ease-out;
+        }
+
+        /* Screen Shake Class */
+        @keyframes screenShake {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            10% { transform: translate(-10px, -8px) rotate(-1.5deg); }
+            20% { transform: translate(10px, 6px) rotate(1.5deg); }
+            30% { transform: translate(-8px, 8px) rotate(-1deg); }
+            40% { transform: translate(8px, -6px) rotate(1deg); }
+            50% { transform: translate(-6px, 4px) rotate(-0.5deg); }
+            60% { transform: translate(6px, -4px) rotate(0.5deg); }
+            70% { transform: translate(-4px, 2px) rotate(0deg); }
+            80% { transform: translate(4px, -2px) rotate(0deg); }
+        }
+        .shake-active {
+            animation: screenShake 0.6s ease-in-out;
+        }
+
+        /* Buzzing Flies */
+        .fly {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            font-size: 1.35rem;
+            transition: transform 0.2s linear;
+            filter: drop-shadow(1px 2px 2px rgba(0,0,0,0.5));
+        }
+
+        /* Wooden Plank Sign Styling */
+        .wood-plank {
+            background: linear-gradient(180deg, #7c4722 0%, #5c3114 50%, #46230c 100%);
+            border: 4px solid #291305;
+            box-shadow: 0 8px 0 #1f0e03, 0 12px 20px rgba(0,0,0,0.6);
+        }
+
+        /* Concrete Wall Styling */
+        .concrete-wall {
+            background-color: #d6d3cd;
+            background-image: radial-gradient(#a8a29e 1px, transparent 1px), radial-gradient(#78716c 1px, #d6d3cd 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            border: 4px solid #44403c;
+            box-shadow: 8px 8px 0px rgba(0,0,0,0.45);
+        }
+
+        /* Custom Tacky Scrollbar */
+        ::-webkit-scrollbar { width: 14px; }
+        ::-webkit-scrollbar-track { background: #3f2e18; border-left: 3px solid #000; }
+        ::-webkit-scrollbar-thumb { background: #84cc16; border: 3px solid #000; border-radius: 8px; }
+    </style>
+</head>
+<body class="min-h-screen text-stone-900 font-comic select-none pb-16">
+
+    <!-- Floating Buzzing Flies Container -->
+    <div id="flies-container"></div>
+
+    <!-- Top Chaos Control Bar -->
+    <div class="sticky top-0 z-40 bg-yellow-300 border-b-4 border-black px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+        <div class="flex items-center gap-2">
+            <span class="bg-red-600 text-white font-bangers px-2.5 py-0.5 rounded border-2 border-black text-sm md:text-base animate-pulse">
+                ⚠️ WARNING: EXTREME CRINGE & STINK
+            </span>
+            <span id="chaos-meter-text" class="hidden sm:inline-block font-bold text-xs md:text-sm bg-white px-2 py-1 rounded border-2 border-black">
+                CHAOS LEVEL: <span id="chaos-score" class="text-red-600">100%</span>
+            </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-sound" onclick="toggleSound()" class="bg-lime-400 hover:bg-lime-300 active:translate-y-0.5 text-black font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] text-sm md:text-base transition cursor-pointer">
+                🔊 SFX: ON
+            </button>
+            <button id="btn-smell" onclick="toggleSmellOVision()" class="bg-purple-500 hover:bg-purple-400 active:translate-y-0.5 text-white font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] text-sm md:text-base transition cursor-pointer">
+                🤢 SMELL-O-VISION: OFF
+            </button>
+            <button onclick="triggerRandomDisaster()" class="bg-red-600 hover:bg-red-500 active:translate-y-0.5 text-yellow-200 font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] text-sm md:text-base transition cursor-pointer">
+                💥 MAKE IT WORSE!
+            </button>
+        </div>
+    </div>
+
+    <!-- Interactive Toast / Notification Banner -->
+    <div id="toast-box" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-6 w-11/12 max-w-md">
+        <div class="bg-amber-200 border-4 border-black rounded-2xl p-3 shadow-[6px_6px_0px_#000] text-center">
+            <p id="toast-message" class="font-bangers text-xl md:text-2xl text-red-700 tracking-wide">SOMETHING GROSS HAPPENED!</p>
+        </div>
+    </div>
+
+    <!-- Main Page Container -->
+    <main class="max-w-6xl mx-auto px-3 sm:px-6 pt-6 space-y-8">
+
+        <!-- 1) HEADER BANNER -->
+        <header class="relative pt-4 pb-2">
+            <!-- 100% Chaos Badge (Top Right) -->
+            <div onclick="playChaosHorn()" title="Click for Chaos!" class="cursor-pointer absolute -top-2 right-0 sm:right-4 z-20 bg-black text-white rounded-full w-24 h-24 sm:w-28 sm:h-28 flex flex-col items-center justify-center border-4 border-lime-400 shadow-[4px_4px_0px_#000] rotate-12 hover:scale-110 transition">
+                <span class="font-bangers text-xl sm:text-2xl text-yellow-300 leading-none">100%</span>
+                <span class="font-bangers text-lg sm:text-xl text-lime-400 leading-none">CHAOS</span>
+                <span class="text-lg mt-0.5">😵‍💫</span>
+            </div>
+
+            <!-- Crown & Skull Decorations -->
+            <div class="wood-plank rounded-3xl p-4 sm:p-6 text-center relative mx-auto max-w-4xl transform -rotate-1">
+                <!-- Crown SVG -->
+                <div class="absolute -top-9 left-3 sm:left-8 -rotate-12 text-5xl sm:text-6xl drop-shadow-[3px_3px_0px_#000]">
+                    👑
+                </div>
+                <!-- Skull Badge -->
+                <div class="hidden sm:flex absolute -top-6 right-28 bg-stone-800 border-4 border-black rounded-full w-12 h-12 items-center justify-center text-2xl rotate-12 shadow-md">
+                    💀
+                </div>
+
+                <p class="font-marker text-amber-200 text-lg sm:text-2xl drop-shadow-[2px_2px_0px_#000] -mb-1">
+                    Welcome to...
+                </p>
+
+                <h1 class="font-creep text-4xl sm:text-6xl md:text-7xl tracking-wider drop-shadow-[4px_4px_0px_#000] leading-tight my-1">
+                    <span class="text-white">WORST</span>
+                    <span class="text-lime-400 slime-drip">WORST</span>
+                    <span class="text-red-500">EVER</span>
+                    <span class="text-white">PAGE!</span>
+                </h1>
+
+                <!-- Sub-banner -->
+                <div class="inline-block bg-amber-400 border-4 border-black rounded-xl px-4 py-1.5 mt-3 transform rotate-1 shadow-[4px_4px_0px_#000]">
+                    <p class="font-comic font-extrabold text-base sm:text-xl text-black">
+                        (Yes, it's worse than before!) <span class="inline-block text-xl">😈</span>
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- TOP SCENE ROW: DUSTBIN + BUS -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+
+            <!-- 2) DIRTY SMELL DUSTBIN (5 cols on lg) -->
+            <div class="lg:col-span-5 relative group">
+                <!-- Stink Fumes -->
+                <div class="flex justify-center gap-6 -mb-4 pointer-events-none">
+                    <span class="stink-fume text-3xl sm:text-4xl text-lime-400 font-bold">〰️</span>
+                    <span class="stink-fume stink-fume-delay-1 text-4xl sm:text-5xl text-lime-300 font-bold">♨️</span>
+                    <span class="stink-fume stink-fume-delay-2 text-3xl sm:text-4xl text-lime-400 font-bold">〰️</span>
+                </div>
+
+                <!-- Overflowing Garbage Heap -->
+                <div class="bg-stone-800 border-4 border-black rounded-t-3xl mx-6 p-2 flex flex-wrap justify-center items-center gap-2 text-2xl sm:text-3xl shadow-inner">
+                    <span title="Moldy Pizza">🍕</span>
+                    <span title="Fish Skeleton">🐟</span>
+                    <span title="Rotten Apple">🍎</span>
+                    <span title="Broken Bottle">🍾</span>
+                    <span title="Mystery Goo">🦠</span>
+                    <span title="Dirty Sock">🧦</span>
+                </div>
+
+                <!-- Green Dumpster Body -->
+                <div onclick="rummageDustbin()" class="cursor-pointer bg-gradient-to-b from-lime-700 via-green-800 to-green-950 border-4 border-black rounded-2xl p-5 shadow-[8px_8px_0px_#000] relative hover:brightness-110 transition">
+                    <!-- Slime Drips on Rim -->
+                    <div class="absolute top-0 left-0 right-0 h-3 bg-lime-400 border-b-2 border-black rounded-t-lg"></div>
+
+                    <div class="flex items-center justify-between gap-3 mt-2">
+                        <!-- STAY AWAY! Warning Sign -->
+                        <div class="bg-amber-300 border-4 border-black rounded-xl p-2.5 text-center transform -rotate-6 shadow-[4px_4px_0px_#000] shrink-0">
+                            <p class="font-bangers text-lg sm:text-xl leading-none text-black">STAY</p>
+                            <p class="font-bangers text-lg sm:text-xl leading-none text-black">AWAY!</p>
+                            <div class="text-2xl sm:text-3xl mt-1">⚠️</div>
+                        </div>
+
+                        <!-- Dustbin Label -->
+                        <div class="text-center flex-1">
+                            <h2 class="font-bangers text-3xl sm:text-4xl text-white drop-shadow-[3px_3px_0px_#000] leading-tight">
+                                DIRTY<br>SMELL<br>DUSTBIN
+                            </h2>
+                            <span class="inline-block mt-2 bg-black/60 text-lime-300 text-xs px-2 py-0.5 rounded font-bold">
+                                [Click to rummage]
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Trash Bags & Banana Peel at Base -->
+                    <div class="mt-4 pt-2 border-t-2 border-black/40 flex items-center justify-around text-2xl sm:text-3xl">
+                        <span>🗑️</span>
+                        <span>🍌</span>
+                        <span>🥫</span>
+                        <span>🪳</span>
+                        <span>🛍️</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3) RUMBLING YELLOW BUS WITH EXHAUST (7 cols on lg) -->
+            <div class="lg:col-span-7 relative">
+                <div class="bg-sky-200/40 border-4 border-black rounded-3xl p-4 sm:p-6 shadow-[8px_8px_0px_#000] overflow-hidden relative">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-yellow-400 border-2 border-black px-2.5 py-0.5 rounded-lg font-bangers text-sm sm:text-base">
+                            🚌 ROUTE 404: NOWHERE
+                        </span>
+                        <button onclick="honkBus()" class="bg-red-600 hover:bg-red-500 text-white font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[3px_3px_0px_#000] active:translate-y-0.5 cursor-pointer text-sm sm:text-base">
+                            📯 HONK HORN!
+                        </button>
+                    </div>
+
+                    <!-- Bus & Exhaust Smoke Scene -->
+                    <div class="relative flex items-center mt-4 pb-2">
+                        <!-- Yellow School/City Bus -->
+                        <div onclick="honkBus()" class="bus-rumble cursor-pointer z-10 w-64 sm:w-80 bg-yellow-400 border-4 border-black rounded-2xl p-3 shadow-[5px_5px_0px_#000] shrink-0">
+                            <!-- Bus Windows with Silhouettes -->
+                            <div class="grid grid-cols-5 gap-1.5 bg-stone-800 p-1.5 rounded-lg border-2 border-black">
+                                <div class="bg-sky-200 h-7 rounded flex items-end justify-center text-sm">👤</div>
+                                <div class="bg-sky-200 h-7 rounded flex items-end justify-center text-sm">👤</div>
+                                <div class="bg-sky-200 h-7 rounded flex items-end justify-center text-sm">🤢</div>
+                                <div class="bg-sky-200 h-7 rounded flex items-end justify-center text-sm">👤</div>
+                                <div class="bg-sky-200 h-7 rounded flex items-end justify-center text-sm">🗣️</div>
+                            </div>
+                            <!-- Bus Side Label -->
+                            <div class="my-1.5 bg-yellow-300 border-y-2 border-black text-center py-0.5">
+                                <span class="font-bangers text-2xl sm:text-3xl tracking-widest text-black">BUS</span>
+                            </div>
+                            <!-- Wheels -->
+                            <div class="flex justify-around -mb-6 mt-1">
+                                <div class="w-10 h-10 bg-stone-900 border-4 border-stone-400 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-stone-300 rounded-full"></div>
+                                </div>
+                                <div class="w-10 h-10 bg-stone-900 border-4 border-stone-400 rounded-full flex items-center justify-center">
+                                    <div class="w-3 h-3 bg-stone-300 rounded-full"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Exhaust Pipe & Thick Gray Smoke Clouds -->
+                        <div class="relative flex-1 h-28 flex items-center">
+                            <div class="w-6 h-3 bg-stone-700 border-2 border-black -ml-1"></div>
+                            <div id="smoke-container" class="relative w-full h-full flex items-center">
+                                <span class="smoke-puff absolute left-0 text-4xl sm:text-5xl opacity-80">☁️</span>
+                                <span class="smoke-puff absolute left-6 text-5xl sm:text-6xl opacity-75" style="animation-delay: 0.5s;">💨</span>
+                                <span class="smoke-puff absolute left-12 text-5xl sm:text-6xl opacity-80" style="animation-delay: 1.0s;">☁️</span>
+                                <span class="smoke-puff absolute left-4 text-4xl sm:text-5xl opacity-70" style="animation-delay: 1.5s;">🌫️</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Asphalt Road Strip -->
+                    <div class="mt-4 h-4 bg-stone-800 border-y-2 border-black rounded flex items-center justify-around">
+                        <span class="w-8 h-1 bg-yellow-300"></span>
+                        <span class="w-8 h-1 bg-yellow-300"></span>
+                        <span class="w-8 h-1 bg-yellow-300"></span>
+                        <span class="w-8 h-1 bg-yellow-300"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MIDDLE SCENE ROW: SMELL ZONE + SPITTING CAT + HOSPITAL WALL -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+            <!-- 4) SMELL ZONE & SPITTING ON ROAD SIDE CAT (6 cols on lg) -->
+            <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+                
+                <!-- Toxic Smell Zone Puddle -->
+                <div onclick="stepInPuddle()" class="cursor-pointer bg-amber-950/90 border-4 border-black rounded-3xl p-5 shadow-[8px_8px_0px_#000] relative overflow-hidden group">
+                    <div class="flex justify-around text-2xl sm:text-3xl mb-1">
+                        <span class="stink-fume">🟢</span>
+                        <span class="stink-fume stink-fume-delay-1">☣️</span>
+                        <span class="stink-fume stink-fume-delay-2">🟢</span>
+                    </div>
+
+                    <div class="bg-gradient-to-r from-yellow-900 via-lime-900 to-amber-900 border-4 border-lime-500/70 rounded-[50%] py-6 px-4 text-center shadow-inner transform group-hover:scale-105 transition">
+                        <h3 class="font-creep text-3xl sm:text-5xl text-lime-400 drop-shadow-[3px_3px_0px_#000] tracking-wider">
+                            SMELL ZONE
+                        </h3>
+                        <p class="text-amber-200 text-xs sm:text-sm font-bold mt-1">
+                            ⚠️ Mystery Sludge • Do Not Step (Click to Step Anyway)
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Spitting on Road Side Cartoon Cat -->
+                <div onclick="catSpitAction()" class="cursor-pointer bg-stone-300 border-4 border-black rounded-3xl p-5 shadow-[8px_8px_0px_#000] flex flex-col sm:flex-row items-center justify-between gap-4 hover:bg-stone-200 transition">
+                    <div class="text-center sm:text-left">
+                        <span class="inline-block bg-white border-2 border-black px-3 py-1 rounded-full font-bangers text-lg sm:text-xl shadow-[2px_2px_0px_#000] -rotate-2">
+                            💦 SPITTING ON ROAD SIDE
+                        </span>
+                        <p class="text-sm font-bold text-stone-700 mt-2">
+                            Local alley cat regrets eating from the Dirty Smell Dustbin.
+                        </p>
+                        <span class="inline-block mt-1 text-xs bg-lime-300 border border-black px-2 py-0.5 rounded font-bold">
+                            [Tap cat to trigger hairball]
+                        </span>
+                    </div>
+
+                    <!-- Sick Cat + Neon Green Goo SVG -->
+                    <div class="flex items-center shrink-0">
+                        <div id="cat-goo" class="text-3xl sm:text-4xl mr-1 transition-transform duration-300">
+                            🤮💚💦
+                        </div>
+                        <div class="bg-stone-700 text-white border-4 border-black rounded-2xl p-3 text-center shadow-[4px_4px_0px_#000]">
+                            <div class="text-4xl sm:text-5xl">😿</div>
+                            <span class="text-xs font-bangers text-lime-300">SICK CAT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5) GOVERNMENT HOSPITAL WALL + GIANT POOP PILE (6 cols on lg) -->
+            <div class="lg:col-span-6 flex flex-col justify-end pt-10 relative">
+                
+                <!-- Giant Steaming Poop Pile on Top of the Wall -->
+                <div onclick="poopPileClick()" title="Click the forbidden soft-serve!" class="cursor-pointer absolute -top-2 right-4 sm:right-10 z-20 flex flex-col items-center group">
+                    <div class="flex gap-3 -mb-3 text-xl sm:text-2xl">
+                        <span class="stink-fume">🪰</span>
+                        <span class="stink-fume stink-fume-delay-1">♨️</span>
+                        <span class="stink-fume stink-fume-delay-2">🪰</span>
+                    </div>
+                    <div class="text-6xl sm:text-7xl drop-shadow-[4px_4px_0px_#000] group-hover:scale-110 transition">
+                        💩
+                    </div>
+                </div>
+
+                <!-- Concrete Wall Container -->
+                <div class="concrete-wall rounded-2xl p-4 sm:p-5 relative">
+                    <!-- Hospital Header Banner -->
+                    <div class="bg-stone-100 border-4 border-black rounded-xl py-2 px-3 flex items-center justify-between gap-2 mb-4 shadow-[3px_3px_0px_#000]">
+                        <span class="text-red-600 font-black text-2xl sm:text-3xl">✚</span>
+                        <h3 class="font-bangers text-xl sm:text-3xl text-center text-stone-900 leading-none">
+                            GOVERNMENT HOSPITAL WALL
+                        </h3>
+                        <span class="text-red-600 font-black text-2xl sm:text-3xl">✚</span>
+                    </div>
+
+                    <!-- Stick-Figure Murals Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        
+                        <!-- Mural 1: SPITTING -->
+                        <div onclick="triggerToast('💦 PTOOEY! Fine: ₹500 (Nobody pays it).')" class="cursor-pointer bg-stone-200/90 border-2 border-stone-500 rounded-xl p-3 text-center hover:bg-white transition">
+                            <p class="font-marker text-base sm:text-lg text-stone-900 mb-1">SPITTING</p>
+                            <!-- Stick Figure Spitting SVG -->
+                            <svg class="w-28 h-24 mx-auto" viewBox="0 0 120 90">
+                                <!-- Head -->
+                                <circle cx="35" cy="22" r="12" fill="none" stroke="#1c1917" stroke-width="3"/>
+                                <!-- Eye & Mouth -->
+                                <circle cx="39" cy="19" r="2" fill="#1c1917"/>
+                                <path d="M 43 26 Q 47 26 45 29" fill="none" stroke="#1c1917" stroke-width="2.5"/>
+                                <!-- Body & Arms -->
+                                <line x1="35" y1="34" x2="35" y2="62" stroke="#1c1917" stroke-width="3"/>
+                                <line x1="35" y1="42" x2="22" y2="54" stroke="#1c1917" stroke-width="3"/>
+                                <line x1="35" y1="42" x2="48" y2="52" stroke="#1c1917" stroke-width="3"/>
+                                <!-- Legs -->
+                                <line x1="35" y1="62" x2="24" y2="82" stroke="#1c1917" stroke-width="3"/>
+                                <line x1="35" y1="62" x2="46" y2="82" stroke="#1c1917" stroke-width="3"/>
+                                <!-- Green Spit Droplets -->
+                                <ellipse cx="62" cy="28" rx="5" ry="2.5" fill="#84cc16" stroke="#1c1917" stroke-width="1.5"/>
+                                <ellipse cx="78" cy="34" rx="6" ry="3" fill="#84cc16" stroke="#1c1917" stroke-width="1.5"/>
+                                <ellipse cx="95" cy="43" rx="5" ry="2.5" fill="#84cc16" stroke="#1c1917" stroke-width="1.5"/>
+                            </svg>
+                        </div>
+
+                        <!-- Mural 2: WASHROOM -> WC -->
+                        <div onclick="triggerToast('🚽 WC Door is jammed from the inside!')" class="cursor-pointer bg-stone-200/90 border-2 border-stone-500 rounded-xl p-3 text-center hover:bg-white transition">
+                            <p class="font-marker text-base sm:text-lg text-stone-900 mb-1">WASHROOM</p>
+                            <div class="flex items-center justify-center gap-2 h-24">
+                                <!-- Stick Figure Walking -->
+                                <svg class="w-16 h-24" viewBox="0 0 70 90">
+                                    <circle cx="30" cy="20" r="11" fill="none" stroke="#1c1917" stroke-width="3"/>
+                                    <line x1="30" y1="31" x2="30" y2="58" stroke="#1c1917" stroke-width="3"/>
+                                    <line x1="30" y1="40" x2="46" y2="35" stroke="#1c1917" stroke-width="3"/>
+                                    <line x1="30" y1="40" x2="16" y2="48" stroke="#1c1917" stroke-width="3"/>
+                                    <line x1="30" y1="58" x2="18" y2="80" stroke="#1c1917" stroke-width="3"/>
+                                    <line x1="30" y1="58" x2="44" y2="78" stroke="#1c1917" stroke-width="3"/>
+                                </svg>
+                                <span class="font-black text-2xl">➔</span>
+                                <!-- WC Door -->
+                                <div class="w-12 h-20 bg-amber-800 border-2 border-black rounded-t flex items-center justify-center text-white font-bangers text-lg shadow-inner">
+                                    WC
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Mural 3: DOG WASHROOM (Full Width Bottom of Wall) -->
+                        <div onclick="dogBarkAction()" class="cursor-pointer sm:col-span-2 bg-stone-200/90 border-2 border-stone-500 rounded-xl p-2.5 flex items-center justify-around hover:bg-white transition">
+                            <span class="text-3xl sm:text-4xl">🐕</span>
+                            <span class="font-marker text-lg sm:text-xl text-stone-900">DOG WASHROOM</span>
+                            <span class="text-2xl sm:text-3xl">🐾</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOTTOM SCENE ROW: SIDE ROAD + SAD GUY + WASHROOM SMELL XXX + WHY ARE YOU HERE POLL -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- 6A) SIDE ROAD SIGN & SAD CHARACTER (4 cols on lg) -->
+            <div class="lg:col-span-4 bg-stone-700 border-4 border-black rounded-3xl p-5 shadow-[8px_8px_0px_#000] flex flex-col justify-between relative overflow-hidden">
+                <!-- Side Road Wooden Signpost -->
+                <div class="flex items-start gap-3">
+                    <div onclick="triggerToast('⬅️ Side Road leads to an even worse page!')" class="cursor-pointer wood-plank px-4 py-2 rounded-xl transform -rotate-3 hover:rotate-0 transition">
+                        <div class="flex items-center gap-2 text-white font-bangers text-2xl">
+                            <span>⬅️</span>
+                            <span>SIDE ROAD</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sad Character Sitting on Curb -->
+                <div class="mt-6 flex items-end justify-between gap-2">
+                    <div onclick="sadGuySpeak()" class="cursor-pointer flex flex-col items-center group">
+                        <!-- Speech Bubble -->
+                        <div class="bg-white border-3 border-black rounded-2xl px-3 py-2 mb-2 relative shadow-[3px_3px_0px_#000] group-hover:scale-105 transition">
+                            <p id="sad-guy-quote" class="font-comic font-bold text-sm sm:text-base text-black">
+                                "Why is this here?..."
+                            </p>
+                        </div>
+                        <!-- Sad Cartoon Character -->
+                        <div class="bg-stone-900 border-4 border-black rounded-2xl p-3 text-center shadow-[4px_4px_0px_#000]">
+                            <div class="text-5xl">😩</div>
+                            <span class="text-xs text-stone-300 font-bold">Existential Guy</span>
+                        </div>
+                    </div>
+
+                    <!-- Curb Litter -->
+                    <div class="text-2xl space-x-1 opacity-90">
+                        <span>🍾</span>
+                        <span>🪰</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6B) PUBLIC WASHROOM "SMELL XXX" (4 cols on lg) -->
+            <div class="lg:col-span-4 concrete-wall rounded-3xl p-4 text-center">
+                <div class="bg-stone-900 text-white border-2 border-black rounded-xl py-1.5 px-3 mb-3 inline-block shadow">
+                    <h3 class="font-bangers text-2xl sm:text-3xl tracking-wider">WASHROOM</h3>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <!-- Stall Door 1 -->
+                    <div onclick="openWashroomDoor(1)" class="cursor-pointer bg-gradient-to-b from-amber-800 via-stone-700 to-amber-950 border-4 border-black rounded-t-xl p-3 h-48 flex flex-col items-center justify-between hover:brightness-110 transition relative">
+                        <span class="font-bangers text-xl sm:text-2xl text-stone-950 bg-amber-200/70 px-2 rounded border border-black">
+                            SMELL<br>XXX
+                        </span>
+                        <div class="text-2xl text-lime-400">〰️〰️</div>
+                        <div class="w-3 h-3 bg-yellow-400 rounded-full border border-black self-end"></div>
+                    </div>
+
+                    <!-- Stall Door 2 -->
+                    <div onclick="openWashroomDoor(2)" class="cursor-pointer bg-gradient-to-b from-amber-800 via-stone-700 to-amber-950 border-4 border-black rounded-t-xl p-3 h-48 flex flex-col items-center justify-between hover:brightness-110 transition relative">
+                        <span class="font-bangers text-xl sm:text-2xl text-stone-950 bg-amber-200/70 px-2 rounded border border-black">
+                            SMELL<br>XXX
+                        </span>
+                        <div class="text-2xl text-lime-400">〰️〰️</div>
+                        <div class="w-3 h-3 bg-yellow-400 rounded-full border border-black self-start"></div>
+                    </div>
+                </div>
+                <p class="text-xs font-bold text-stone-700 mt-2">[Click a door if you dare]</p>
+            </div>
+
+            <!-- 7) INTERACTIVE "WHY ARE YOU HERE?" CHECKLIST POLL (4 cols on lg) -->
+            <div class="lg:col-span-4 wood-plank rounded-3xl p-5 text-amber-100 transform rotate-1 relative">
+                <div class="bg-amber-300 text-black border-4 border-black rounded-2xl p-4 shadow-[4px_4px_0px_#000]">
+                    <div class="flex items-center justify-between border-b-2 border-black pb-2 mb-3">
+                        <h3 class="font-marker text-xl sm:text-2xl text-black">Why are you here?</h3>
+                        <span class="text-2xl">🙂</span>
+                    </div>
+
+                    <div class="space-y-3 font-comic font-bold text-base sm:text-lg">
+                        <!-- Option 1 -->
+                        <label class="flex items-center gap-3 p-2 rounded-xl bg-amber-200/80 hover:bg-amber-100 border-2 border-black cursor-pointer transition">
+                            <input type="checkbox" onchange="handlePollCheck(this, 'no-choice')" class="w-6 h-6 accent-red-600 border-2 border-black rounded cursor-pointer">
+                            <span>Because you have no choice</span>
+                        </label>
+
+                        <!-- Option 2 -->
+                        <label class="flex items-center gap-3 p-2 rounded-xl bg-amber-200/80 hover:bg-amber-100 border-2 border-black cursor-pointer transition">
+                            <input type="checkbox" onchange="handlePollCheck(this, 'suffer')" class="w-6 h-6 accent-lime-600 border-2 border-black rounded cursor-pointer">
+                            <span>To suffer</span>
+                        </label>
+
+                        <!-- Option 3 -->
+                        <label class="flex items-center gap-3 p-2 rounded-xl bg-amber-200/80 hover:bg-amber-100 border-2 border-black cursor-pointer transition">
+                            <input type="checkbox" onchange="handlePollCheck(this, 'win')" class="w-6 h-6 accent-purple-600 border-2 border-black rounded cursor-pointer">
+                            <span>To win (maybe?)</span>
+                        </label>
+                    </div>
+
+                    <!-- Dynamic Poll Result Box -->
+                    <div id="poll-feedback" class="mt-4 bg-black text-lime-400 p-3 rounded-xl border-2 border-stone-700 text-sm font-bold text-center">
+                        Check a box above to seal your fate...
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center px-4">
+        <div class="inline-block bg-black/80 text-amber-200 border-2 border-lime-400 rounded-2xl px-5 py-3 shadow-lg">
+            <p class="font-bangers text-lg tracking-wider">
+                © 2026 WORST WORST EVER PAGE! • ZERO STARS ON YELP • 100% CERTIFIED GARBAGE
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive JavaScript & Web Audio Synthesizer -->
+    <script>
+        // --- State Variables ---
+        let soundEnabled = true;
+        let smellOVision = false;
+        let chaosLevel = 100;
+        let audioCtx = null;
+
+        // --- Initialize Web Audio API on first user gesture ---
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // --- Synth Sound Effects (No external URLs needed!) ---
+        function playSynthSound(type) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                const now = audioCtx.currentTime;
+
+                if (type === 'fart') {
+                    // Low sawtooth pitch-drop + noise wobble
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(145, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.55);
+
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.6);
+                } 
+                else if (type === 'honk') {
+                    // Dual-tone obnoxious bus horn
+                    [220, 277].forEach(freq => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'square';
+                        osc.frequency.setValueAtTime(freq, now);
+                        gain.gain.setValueAtTime(0.18, now);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.45);
+                    });
+                } 
+                else if (type === 'splat') {
+                    // Squishy frequency sweep
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(320, now);
+                    osc.frequency.exponentialRampToValueAtTime(65, now + 0.25);
+                    gain.gain.setValueAtTime(0.3, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                }
+                else if (type === 'buzz') {
+                    // High fly buzz
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(480, now);
+                    osc.frequency.linearRampToValueAtTime(560, now + 0.1);
+                    osc.frequency.linearRampToValueAtTime(430, now + 0.2);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
+                }
+                else if (type === 'bark') {
+                    // Cartoon dog bark
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(280, now);
+                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.18);
+                    gain.gain.setValueAtTime(0.28, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.18);
+                }
+            } catch (e) {
+                console.warn('Audio synth error:', e);
+            }
+        }
+
+        // --- UI Controls ---
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const btn = document.getElementById('btn-sound');
+            btn.textContent = soundEnabled ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+            btn.className = soundEnabled 
+                ? 'bg-lime-400 hover:bg-lime-300 active:translate-y-0.5 text-black font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] text-sm md:text-base transition cursor-pointer'
+                : 'bg-stone-400 hover:bg-stone-300 active:translate-y-0.5 text-black font-bangers px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_#000] text-sm md:text-base transition cursor-pointer';
+            if (soundEnabled) playSynthSound('buzz');
+        }
+
+        function toggleSmellOVision() {
+            smellOVision = !smellOVision;
+            document.body.classList.toggle('smell-o-vision', smellOVision);
+            const btn = document.getElementById('btn-smell');
+            btn.textContent = smellOVision ? '🤢 SMELL-O-VISION: ON' : '🤢 SMELL-O-VISION: OFF';
+            playSynthSound('fart');
+            triggerToast(smellOVision 
+                ? '🤢 SMELL-O-VISION ACTIVATED! Toxic green fumes unleashed!' 
+                : '😮‍💨 Smell-O-Vision disabled. Your nostrils survive.');
+            bumpChaos(25);
+        }
+
+        // --- Screen Shake & Toast Notification ---
+        let toastTimeout;
+        function triggerToast(msg) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-message');
+            text.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-6');
+            box.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-6');
+            }, 3000);
+        }
+
+        function triggerShake() {
+            document.body.classList.remove('shake-active');
+            void document.body.offsetWidth; // trigger reflow
+            document.body.classList.add('shake-active');
+        }
+
+        function bumpChaos(amount) {
+            chaosLevel += amount;
+            document.getElementById('chaos-score').textContent = chaosLevel + '%';
+        }
+
+        // --- Zone Interactive Handlers ---
+        function playChaosHorn() {
+            playSynthSound('honk');
+            triggerShake();
+            bumpChaos(50);
+            triggerToast('😵‍💫 100% CERTIFIED CHAOS ENGAGED!');
+        }
+
+        function rummageDustbin() {
+            const finds = [
+                '🍕 You found a 3-week-old pizza slice! +10 Poison!',
+                '🪳 A family of cockroaches waved back at you!',
+                '🧦 You pulled out a radioactive gym sock!',
+                '🪰 500 angry flies just escaped the bin!'
+            ];
+            playSynthSound('splat');
+            triggerShake();
+            bumpChaos(15);
+            triggerToast(finds[Math.floor(Math.random() * finds.length)]);
+        }
+
+        function honkBus() {
+            playSynthSound('honk');
+            triggerShake();
+            bumpChaos(20);
+            triggerToast('🚌 HONK HOOONK! Thick black diesel smoke fills your lungs!');
+        }
+
+        function stepInPuddle() {
+            playSynthSound('splat');
+            triggerShake();
+            bumpChaos(30);
+            triggerToast('☣️ SQUELCH! Your shoes have dissolved in the SMELL ZONE!');
+        }
+
+        function catSpitAction() {
+            playSynthSound('splat');
+            const goo = document.getElementById('cat-goo');
+            goo.style.transform = 'scale(1.4) rotate(-10deg)';
+            setTimeout(() => { goo.style.transform = 'scale(1) rotate(0deg)'; }, 400);
+            bumpChaos(15);
+            triggerToast('😿 BLECH! The cat spat neon slime on the roadside!');
+        }
+
+        function poopPileClick() {
+            playSynthSound('fart');
+            triggerShake();
+            bumpChaos(40);
+            triggerToast('💩 WHY DID YOU CLICK THAT?! Maximum stench unlocked!');
+        }
+
+        function dogBarkAction() {
+            playSynthSound('bark');
+            bumpChaos(10);
+            triggerToast('🐕 WOOF! This wall belongs to the neighborhood dogs now.');
+        }
+
+        const sadQuotes = [
+            '"Why is this here?..."',
+            '"I just wanted a normal website..."',
+            '"Is that giant pile on the hospital real?!"',
+            '"Please close this tab..."'
+        ];
+        let sadIdx = 0;
+        function sadGuySpeak() {
+            sadIdx = (sadIdx + 1) % sadQuotes.length;
+            document.getElementById('sad-guy-quote').textContent = sadQuotes[sadIdx];
+            playSynthSound('buzz');
+            triggerToast('😩 Existential Guy sighs deeply...');
+        }
+
+        function openWashroomDoor(doorNum) {
+            playSynthSound('fart');
+            triggerShake();
+            bumpChaos(35);
+            triggerToast(`🚪 Stall #${doorNum} ("SMELL XXX") opened! IMMEDIATE REGRET!`);
+        }
+
+        // --- Poll Checkbox Logic ---
+        function handlePollCheck(checkbox, option) {
+            const feedback = document.getElementById('poll-feedback');
+            if (!checkbox.checked) {
+                playSynthSound('buzz');
+                feedback.textContent = 'Unchecking will not save you.';
+                return;
+            }
+
+            if (option === 'no-choice') {
+                playSynthSound('honk');
+                triggerShake();
+                bumpChaos(25);
+                feedback.innerHTML = '✅ CORRECT! Free will is a myth on this page.';
+                triggerToast('🔒 Trapped forever with no choice!');
+            } else if (option === 'suffer') {
+                playSynthSound('fart');
+                triggerShake();
+                bumpChaos(40);
+                feedback.innerHTML = '🔥 SUFFERING GRANTED! Turning up the stink!';
+                triggerToast('😭 You asked for suffering. Here it is!');
+            } else if (option === 'win') {
+                playSynthSound('splat');
+                triggerShake();
+                bumpChaos(100);
+                feedback.innerHTML = '🏆 YOU WON! Prize: 1 Free Ticket to the SMELL ZONE!';
+                triggerToast('🎉 CONGRATULATIONS! You won nothing!');
+            }
+        }
+
+        function triggerRandomDisaster() {
+            const actions = [honkBus, poopPileClick, stepInPuddle, rummageDustbin, catSpitAction];
+            const randomAction = actions[Math.floor(Math.random() * actions.length)];
+            randomAction();
+        }
+
+        // --- Animated Buzzing Flies System ---
+        const fliesContainer = document.getElementById('flies-container');
+        const numFlies = 9;
+        const flies = [];
+
+        for (let i = 0; i < numFlies; i++) {
+            const el = document.createElement('div');
+            el.className = 'fly';
+            el.textContent = '🪰';
+            fliesContainer.appendChild(el);
+            flies.push({
+                el,
+                x: Math.random() * window.innerWidth,
+                y: Math.random() * window.innerHeight,
+                vx: (Math.random() - 0.5) * 6,
+                vy: (Math.random() - 0.5) * 6
+            });
+        }
+
+        function animateFlies() {
+            flies.forEach(fly => {
+                // Random erratic jitter
+                fly.vx += (Math.random() - 0.5) * 2.5;
+                fly.vy += (Math.random() - 0.5) * 2.5;
+
+                // Speed cap
+                fly.vx = Math.max(-6, Math.min(6, fly.vx));
+                fly.vy = Math.max(-6, Math.min(6, fly.vy));
+
+                fly.x += fly.vx;
+                fly.y += fly.vy;
+
+                // Wrap around screen edges
+                if (fly.x < -20) fly.x = window.innerWidth + 10;
+                if (fly.x > window.innerWidth + 20) fly.x = -10;
+                if (fly.y < -20) fly.y = window.innerHeight + 10;
+                if (fly.y > window.innerHeight + 20) fly.y = -10;
+
+                const angle = Math.atan2(fly.vy, fly.vx) * (180 / Math.PI) + 90;
+                fly.el.style.transform = `translate(${fly.x}px, ${fly.y}px) rotate(${angle}deg)`;
+            });
+            requestAnimationFrame(animateFlies);
+        }
+
+        window.onload = function() {
+            animateFlies();
+        };
+    </script>
+</body>
+</html>
